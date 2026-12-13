@@ -1,0 +1,15 @@
+
+{
+    "brute_force": {
+        "enabled": true,
+        "threshold": 4,
+        "window_seconds": 60,
+        "mitre_id": "T1110.001"
+    },
+    "possible_account_compromise": {
+        "enabled": true,
+        "threshold": 3,
+        "window_seconds": 60,
+        "mitre_id": "T1078"
+    }
+}
