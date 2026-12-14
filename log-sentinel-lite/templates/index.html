@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log Sentinel | Security Command Center</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>LOG SENTINEL</h2>
+            <span>APEX SECURITY LABS</span>
+        </div>
+
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#threats">Threat Intelligence</a>
+            <a href="#events">Event Logs</a>
+            <a href="/docs">API Documentation</a>
+        </nav>
+
+        <div class="version">
+            VERSION 2.0.0
+        </div>
+
+    </aside>
+
+    <main class="workspace">
+
+        <header class="topbar">
+            <div>
+                <h1>Security Command Center</h1>
+                <p>Authentication Threat Monitoring</p>
+            </div>
+
+            <div id="system-status">
+                Connecting...
+            </div>
+        </header>
+
+        <section id="overview" class="metrics">
+
+            <div class="metric-card">
+                <span>Total Events</span>
+                <h2 id="total-events">--</h2>
+            </div>
+
+            <div class="metric-card">
+                <span>Threat Alerts</span>
+                <h2 id="total-alerts">--</h2>
+            </div>
+
+            <div class="metric-card critical">
+                <span>Critical Threats</span>
+                <h2 id="critical-alerts">--</h2>
+            </div>
+
+            <div class="metric-card high">
+                <span>High Risk</span>
+                <h2 id="high-alerts">--</h2>
+            </div>
+
+            <div class="metric-card">
+                <span>Failed Logins</span>
+                <h2 id="failed-logins">--</h2>
+            </div>
+
+            <div class="metric-card">
+                <span>Successful Logins</span>
+                <h2 id="successful-logins">--</h2>
+            </div>
+
+        </section>
+
+        <section id="threats" class="panel">
+
+            <div class="panel-header">
+                <h2>Threat Intelligence</h2>
+                <button id="refresh-button">
+                    Refresh Data
+                </button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Detection</th>
+                        <th>Source IP</th>
+                        <th>Severity</th>
+                        <th>Risk Score</th>
+                        <th>MITRE ATT&CK</th>
+                    </tr>
+                </thead>
+
+                <tbody id="alerts-table"></tbody>
+            </table>
+
+        </section>
+
+        <section id="events" class="panel">
+
+            <div class="panel-header">
+                <h2>Security Event Logs</h2>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Event Type</th>
+                        <th>Source IP</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="events-table"></tbody>
+            </table>
+
+        </section>
+
+        <footer>
+            Log Sentinel V2.0 | Apex Security Labs
+        </footer>
+
+    </main>
+
+</body>
+</html>
