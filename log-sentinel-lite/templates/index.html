@@ -7,7 +7,8 @@
 
     <title>Log Sentinel | Security Command Center</title>
 
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
     <script src="/static/dashboard.js" defer></script>
 </head>
 
@@ -80,6 +81,30 @@
 
         </section>
 
+        <section id="analytics" class="analytics-grid">
+
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <h2>Authentication Activity</h2>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="authentication-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-header">
+                    <h2>Threat Severity Distribution</h2>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="severity-chart"></canvas>
+                </div>
+            </div>
+
+            </section>
+
         <section id="threats" class="panel">
 
             <div class="panel-header">
@@ -106,10 +131,80 @@
 
         </section>
 
+        <!-- THREAT INVESTIGATION PANEL -->
+
+        <section id="investigation-panel" class="panel" hidden>
+
+            <div class="panel-header">
+                <h2>Threat Investigation</h2>
+
+                <button id="close-investigation" type="button">
+                    Close
+                </button>
+            </div>
+
+            <div id="investigation-details"
+            class="investigation-grid">
+            </div>
+
+            <div class="investigation-section">
+                <h3>Detection Analysis</h3>
+                <p id="investigation-reason"></p>
+            </div>
+
+            <div class="investigation-section">
+                <h3>Recommended Actions</h3>
+                <ul id="investigation-actions"></ul>
+            </div>
+
+            <div class="investigation-section">
+                <h3>Related Authentication Events</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Event Type</th>
+                            <th>Source IP</th>
+                            <th>Status</th>
+                        </tr>
+                  </thead>
+
+                  <tbody id="investigation-events"></tbody>
+
+                </table>
+            </div>
+
+        </section>
+
         <section id="events" class="panel">
 
             <div class="panel-header">
                 <h2>Security Event Logs</h2>
+            </div>
+
+            <div class="event-controls">
+                <input
+                type="search"
+                id="event-search"
+                class="search-input"
+                placeholder="Search by IP, timestamp, or event type..."
+                aria-label="Search security events"
+                >
+
+                <select id="event-status-filter" class="filter-select"
+                    aria-label="Filter events by status">
+                    <option value="ALL">All Statuses</option>
+                    <option value="FAILED">Failed logins</option>
+                    <option value="SUCCESS">Successful Logins</option>
+                </select>
+
+
+                <span id="event-count" class="event-count"
+                aria-live="polite">
+                0 events
+                </span>
+
             </div>
 
             <table>
